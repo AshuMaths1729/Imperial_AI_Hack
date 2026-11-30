@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Athena — Multimodal AI Research &amp; Learning Workspace</title>
+    <meta
+      name="description"
+      content="Athena transforms passive lectures, research papers, and scientific literature into interactive concept graphs, runnable simulations, and citation-backed evidence maps — guided by a live AI avatar tutor."
+    />
+    <meta property="og:title" content="Athena — Multimodal AI Research & Learning Workspace" />
+    <meta
+      property="og:description"
+      content="Learn a topic with a live tutor, play with the maths inside a paper, and see where the research agrees."
+    />
+    <meta property="og:image" content="assets/athena-ui.png" />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2346552c'/%3E%3Cpath d='M10 22c2-7 6-12 12-13-1 6-5 11-12 13Z' fill='%23eef0e6'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("athena.showcase.theme");
+          if (saved === "light" || saved === "dark" || saved === "contrast") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Painted Meadow Glass Backdrop -->
+    <div class="st-scene" aria-hidden="true">
+      <canvas id="scene-far" class="st-scene-far"></canvas>
+      <canvas id="scene-bokeh" class="st-scene-bokeh"></canvas>
+      <canvas id="scene-front" class="st-scene-front"></canvas>
+      <canvas id="scene-pollen"></canvas>
+      <div class="st-scene-fade"></div>
+    </div>
+
+    <!-- Floating Capsule Header -->
+    <header class="site-header">
+      <nav class="header-capsule glass-bar" aria-label="Primary navigation">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span>Athena</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#modules">Modules</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#design">Meadow Glass</a>
+          <a href="#quickstart">Quick Start</a>
+        </div>
+
+        <div class="header-actions">
+          <div class="theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="true" title="Light theme">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <span>Light</span>
+            </button>
+            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <span>Dark</span>
+            </button>
+            <button type="button" class="theme-btn" data-set-theme="contrast" aria-pressed="false" title="High Contrast theme">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2v20a10 10 0 0 1 0-20Z" fill="currentColor" />
+              </svg>
+              <span>High Contrast</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-badge glass-bar">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>Imperial AI Hackathon · Built Nov 2026</span>
+          </div>
+
+          <h1 class="hero-title on-scene">Athena</h1>
+          <p class="hero-subtitle">
+            Learn a topic with a live tutor, play with the maths inside a paper, and see where the
+            research agrees — all in one calm, multimodal AI workspace.
+          </p>
+
+          <div class="hero-cta-row">
+            <a
+              href="https://github.com/AshuMaths1729/Imperial_AI_Hack"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+              <span>View on GitHub</span>
+            </a>
+            <a href="#modules" class="btn btn-glass">Explore Interactive Demo</a>
+            <a href="#quickstart" class="btn btn-glass">Run Locally</a>
+          </div>
+
+          <figure class="hero-showcase glass-card">
+            <img
+              src="assets/athena-ui.png"
+              alt="Athena Home Hub showing Live Lessons, Paper Simulator, Evidence Map cards and recent workspace sessions over the Meadow Glass landscape"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Three Core Modules + Interactive Playground -->
+      <section id="modules">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Three Workflows · One Hue Per Module</span>
+            <h2 class="section-title on-scene">
+              Understand, reproduce, and verify <span class="on-scene-soft">science faster.</span>
+            </h2>
+            <p class="section-desc">
+              Click any module below to explore its capabilities — notice how the landscape and
+              accent hue shift smoothly to match the workspace.
+            </p>
+          </div>
+
+          <div class="modules-grid" role="tablist" aria-label="Athena modules">
+            <!-- Module 1: Live Lessons -->
+            <button
+              type="button"
+              class="module-card glass-card glass-card-interactive"
+              role="tab"
+              aria-selected="true"
+              data-module="lecture"
+              data-active="true"
+              style="--module-hue: var(--accent)"
+            >
+              <div class="module-visual" aria-hidden="true">
+                <svg viewBox="0 0 240 96" width="100%" height="100%">
+                  <rect x="14" y="12" width="64" height="72" rx="12" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
+                  <circle cx="46" cy="39" r="12" fill="var(--accent)" opacity="0.85" />
+                  <path d="M28 70c4-11 32-11 36 0" fill="var(--accent)" opacity="0.55" />
+                  <rect x="92" y="14" width="134" height="68" rx="12" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
+                  <path d="M108 62 Q145 58 206 28" fill="none" stroke="var(--status-link)" stroke-width="2.5" />
+                  <ellipse cx="164" cy="46" rx="18" ry="11" fill="none" stroke="var(--status-contradict)" stroke-width="2" stroke-dasharray="4 3" />
+                </svg>
+              </div>
+              <div>
+                <div class="module-verb">Learn</div>
+                <h3 class="module-name">Live Lessons</h3>
+              </div>
+              <p class="module-desc">
+                A tutor teaches you face to face, with slides and a whiteboard, and remembers where
+                you left off.
+              </p>
+              <div class="module-cta">
+                <span>Explore Live Lessons</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </button>
+
+            <!-- Module 2: Paper Simulator -->
+            <button
+              type="button"
+              class="module-card glass-card glass-card-interactive"
+              role="tab"
+              aria-selected="false"
+              data-module="paper2sim"
+              data-active="false"
+              style="--module-hue: var(--status-support)"
+            >
+              <div class="module-visual" aria-hidden="true">
+                <svg viewBox="0 0 240 96" width="100%" height="100%">
+                  <rect x="14" y="14" width="66" height="68" rx="10" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
+                  <text x="24" y="52" font-family="Geist Mono, monospace" font-size="11" fill="var(--text-secondary)">q·k/√d</text>
+                  <path d="M84 48h16m-4-4 4 4-4 4" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round" />
+                  <rect x="106" y="14" width="120" height="68" rx="10" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
+                  <path d="M118 26 C144 30 172 54 214 66" fill="none" stroke="var(--status-support)" stroke-width="2.5" />
+                  <path d="M118 26 C138 52 162 66 214 70" fill="none" stroke="var(--status-contradict)" stroke-width="2" stroke-dasharray="5 3" />
+                </svg>
+              </div>
+              <div>
+                <div class="module-verb">Experiment</div>
+                <h3 class="module-name">Paper Simulator</h3>
+              </div>
+              <p class="module-desc">
+                Drop in a paper and get its equations as a live chart. Move the sliders and watch
+                what changes.
+              </p>
+              <div class="module-cta">
+                <span>Try Live Slider Demo</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </button>
+
+            <!-- Module 3: Evidence Map -->
+            <button
+              type="button"
+              class="module-card glass-card glass-card-interactive"
+              role="tab"
+              aria-selected="false"
+              data-module="hypothesis"
+              data-active="false"
+              style="--module-hue: var(--status-gap)"
+            >
+              <div class="module-visual" aria-hidden="true">
+                <svg viewBox="0 0 240 96" width="100%" height="100%">
+                  <line x1="56" y1="26" x2="120" y2="48" stroke="var(--status-support)" stroke-width="2" />
+                  <line x1="184" y1="26" x2="120" y2="48" stroke="var(--status-support)" stroke-width="2" />
+                  <line x1="56" y1="72" x2="120" y2="48" stroke="var(--status-contradict)" stroke-width="2" stroke-dasharray="6 3 2 3" />
+                  <line x1="184" y1="72" x2="120" y2="48" stroke="var(--status-gap)" stroke-width="2" stroke-dasharray="4 4" />
+                  <rect x="86" y="36" width="68" height="24" rx="12" fill="var(--text-primary)" />
+                  <circle cx="56" cy="26" r="10" fill="var(--bg-surface-solid)" stroke="var(--status-support)" stroke-width="2" />
+                  <circle cx="184" cy="26" r="10" fill="var(--bg-surface-solid)" stroke="var(--status-support)" stroke-width="2" />
+                  <circle cx="56" cy="72" r="10" fill="var(--bg-surface-solid)" stroke="var(--status-contradict)" stroke-width="2" />
+                  <circle cx="184" cy="72" r="10" fill="var(--bg-surface-solid)" stroke="var(--status-gap)" stroke-width="2" stroke-dasharray="3 2" />
+                </svg>
+              </div>
+              <div>
+                <div class="module-verb">Question</div>
+                <h3 class="module-name">Evidence Map</h3>
+              </div>
+              <p class="module-desc">
+                Ask a research question and see which papers agree, which disagree, and what nobody
+                has tested yet.
+              </p>
+              <div class="module-cta">
+                <span>Inspect Citation Graph</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Interactive Playground Shell -->
+          <div class="playground-shell glass-card" aria-live="polite">
+            <!-- Panel 1: Live Lessons -->
+            <div class="playground-panel" id="panel-lecture" data-active="true">
+              <div>
+                <span class="module-verb" style="color: var(--accent)">Live Lessons · Learn</span>
+                <h3 style="margin: 6px 0 10px; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em">
+                  Face-to-face AI tutoring with spatial Circle-to-Ask
+                </h3>
+                <p style="margin: 0; color: var(--text-secondary)">
+                  Upload a lecture deck or arXiv paper to generate a prerequisite concept graph and
+                  adaptive slides. Join a real-time <strong>LiveKit + Synthesia</strong> WebRTC
+                  session powered by ElevenLabs STT/TTS and Claude Haiku — circle any formula on the
+                  whiteboard to ask about it directly.
+                </p>
+                <div class="lasso-callout">
+                  <strong>Circle-to-Ask:</strong> Toggle the lasso overlay on any slide or concept
+                  node, draw around a confusing region, and speak or type your question. The tutor
+                  stays silent until asked.
+                </div>
+                <div class="pill-list">
+                  <span class="pill"><span class="pill-dot" style="background: var(--accent)"></span>LiveKit WebRTC</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-link)"></span>Synthesia Avatar</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-support)"></span>ElevenLabs Voice</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-warning)"></span>Progress Memory</span>
+                </div>
+              </div>
+
+              <div class="tutor-grid">
+                <div class="tutor-card">
+                  <img src="assets/jenny-socratic.png" alt="Jenny — Socratic tutor avatar" loading="lazy" />
+                  <div class="tutor-meta">
+                    <div class="tutor-name">Jenny</div>
+                    <div class="tutor-style">Socratic · Guided proofs</div>
+                  </div>
+                </div>
+                <div class="tutor-card">
+                  <img src="assets/kenji-visual.png" alt="Kenji — Visual intuition tutor avatar" loading="lazy" />
+                  <div class="tutor-meta">
+                    <div class="tutor-name">Kenji</div>
+                    <div class="tutor-style">Visual · Diagrams first</div>
+                  </div>
+                </div>
+                <div class="tutor-card">
+                  <img src="assets/mei.png" alt="Mei — Research mentor tutor avatar" loading="lazy" />
+                  <div class="tutor-meta">
+                    <div class="tutor-name">Mei</div>
+                    <div class="tutor-style">Concise · Paper walkthroughs</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Paper Simulator (Live Interactive Chart!) -->
+            <div class="playground-panel" id="panel-paper2sim" data-active="false">
+              <div>
+                <span class="module-verb" style="color: var(--status-support)">Paper Simulator · Experiment</span>
+                <h3 style="margin: 6px 0 10px; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em">
+                  Turn paper equations into runnable parameter sweeps
+                </h3>
+                <p style="margin: 0; color: var(--text-secondary)">
+                  Drop in an arXiv PDF or URL. Athena extracts the governing equations into clean
+                  Python simulation code and renders a tabbed workspace with
+                  <strong>Simulate</strong>, <strong>Concepts</strong>, <strong>Results</strong>,
+                  and <strong>Equations</strong> views.
+                </p>
+                <p style="margin: 12px 0 0; color: var(--text-secondary); font-size: 0.9rem">
+                  Try the live mini-simulation on the right inspired by
+                  <em>Attention Is All You Need</em>: vary the key dimension
+                  <span class="mono">d_k</span> and see why dividing by
+                  <span class="mono">√d_k</span> prevents softmax saturation.
+                </p>
+                <div class="pill-list">
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-support)"></span>Auto-extracted Python</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-link)"></span>KaTeX Equations</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-warning)"></span>Live Parameter Sweeps</span>
+                </div>
+              </div>
+
+              <div class="sim-box">
+                <div class="sim-header">
+                  <span class="sim-title">Softmax Sharpness: Scaled vs. Unscaled</span>
+                  <span class="sim-eq mono">softmax(q·k / √d_k)</span>
+                </div>
+                <svg id="sim-chart" class="sim-chart" viewBox="0 0 420 200" role="img" aria-label="Interactive comparison of scaled vs unscaled softmax attention weights"></svg>
+                <div class="sim-legend">
+                  <span class="legend-item">
+                    <span class="legend-line" style="background: var(--status-support)"></span>
+                    Scaled (÷ √d_k)
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-line" style="border-top: 2px dashed var(--status-contradict)"></span>
+                    Unscaled (saturates)
+                  </span>
+                </div>
+                <div class="sim-controls">
+                  <label class="slider-group">
+                    <span class="slider-label">
+                      <span>Key dimension <span class="mono">d_k</span></span>
+                      <strong class="mono" id="val-dk">64</strong>
+                    </span>
+                    <input type="range" id="slider-dk" min="4" max="256" step="4" value="64" />
+                  </label>
+                  <label class="slider-group">
+                    <span class="slider-label">
+                      <span>Logit spread <span class="mono">σ</span></span>
+                      <strong class="mono" id="val-sigma">0.35</strong>
+                    </span>
+                    <input type="range" id="slider-sigma" min="0.1" max="0.8" step="0.05" value="0.35" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Evidence Map (Interactive Citation Graph!) -->
+            <div class="playground-panel" id="panel-hypothesis" data-active="false">
+              <div>
+                <span class="module-verb" style="color: var(--status-gap)">Evidence Map · Question</span>
+                <h3 style="margin: 6px 0 10px; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em">
+                  Map claims, contradictions &amp; untested research gaps
+                </h3>
+                <p style="margin: 0; color: var(--text-secondary)">
+                  Enter a niche scientific question by text or voice. Athena queries grounded
+                  literature across
+                  <strong>Semantic Scholar → OpenAlex → arXiv → Europe PMC</strong> and builds an
+                  interactive claim graph with clickable citation links and colour-blind-safe
+                  relationship encodings.
+                </p>
+                <p style="margin: 12px 0 0; color: var(--text-secondary); font-size: 0.9rem">
+                  Click any relationship edge in the interactive map to inspect the evidence card.
+                </p>
+                <div class="pill-list">
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-support)"></span>Supports (solid)</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-contradict)"></span>Contradicts (dash-dot)</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-gap)"></span>Open Gap (dashed)</span>
+                </div>
+              </div>
+
+              <div class="graph-box">
+                <svg class="graph-svg" viewBox="0 0 440 220" role="img" aria-label="Interactive Evidence Map graph">
+                  <!-- Edges -->
+                  <line
+                    class="graph-edge"
+                    data-edge="support"
+                    x1="92"
+                    y1="52"
+                    x2="220"
+                    y2="110"
+                    stroke="var(--status-support)"
+                    stroke-width="2.6"
+                  />
+                  <line
+                    class="graph-edge"
+                    data-edge="contradict"
+                    x1="92"
+                    y1="170"
+                    x2="220"
+                    y2="110"
+                    stroke="var(--status-contradict)"
+                    stroke-width="2.6"
+                    stroke-dasharray="8 4 2 4"
+                  />
+                  <line
+                    class="graph-edge"
+                    data-edge="gap"
+                    x1="348"
+                    y1="110"
+                    x2="220"
+                    y2="110"
+                    stroke="var(--status-gap)"
+                    stroke-width="2.6"
+                    stroke-dasharray="5 5"
+                  />
+
+                  <!-- Center Query Node -->
+                  <g class="graph-node" data-edge="support">
+                    <rect x="148" y="88" width="144" height="44" rx="22" fill="var(--text-primary)" />
+                    <text x="220" y="108" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--bg-surface-solid)">
+                      Higher-Order Graph
+                    </text>
+                    <text x="220" y="122" text-anchor="middle" font-size="10" fill="var(--bg-surface-solid)" opacity="0.85">
+                      Self-Attention
+                    </text>
+                  </g>
+
+                  <!-- Supporting Paper -->
+                  <g class="graph-node" data-edge="support">
+                    <rect x="18" y="26" width="134" height="48" rx="14" fill="var(--bg-surface-solid)" stroke="var(--status-support)" stroke-width="1.8" />
+                    <text x="85" y="47" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-primary)">Graphormer (2021)</text>
+                    <text x="85" y="62" text-anchor="middle" font-size="9.5" fill="var(--status-support)">✓ Agrees with claim</text>
+                  </g>
+
+                  <!-- Contradicting Paper -->
+                  <g class="graph-node" data-edge="contradict">
+                    <rect x="18" y="146" width="134" height="48" rx="14" fill="var(--bg-surface-solid)" stroke="var(--status-contradict)" stroke-width="1.8" />
+                    <text x="85" y="167" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-primary)">Sparse-GAT (2023)</text>
+                    <text x="85" y="182" text-anchor="middle" font-size="9.5" fill="var(--status-contradict)">✕ Contradicts at scale</text>
+                  </g>
+
+                  <!-- Gap Node -->
+                  <g class="graph-node" data-edge="gap">
+                    <rect x="304" y="86" width="122" height="48" rx="14" fill="var(--bg-surface-solid)" stroke="var(--status-gap)" stroke-width="1.8" stroke-dasharray="4 3" />
+                    <text x="365" y="107" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-primary)">Untested Regime</text>
+                    <text x="365" y="122" text-anchor="middle" font-size="9.5" fill="var(--status-gap)">? Open gap</text>
+                  </g>
+                </svg>
+
+                <div class="edge-inspector" id="edge-inspector">
+                  <span class="edge-badge" id="edge-badge" style="background: var(--status-support-soft); color: var(--status-support)">
+                    Supports
+                  </span>
+                  <div id="edge-text" style="color: var(--text-primary)">
+                    <strong>Graphormer (Ying et al., NeurIPS 2021)</strong> demonstrates that
+                    centrality and spatial encodings allow full self-attention to capture multi-hop
+                    structural relationships across molecular benchmarks.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System Architecture -->
+      <section id="architecture">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Full-Stack Architecture</span>
+            <h2 class="section-title on-scene">
+              Built for real-time voice, <span class="on-scene-soft">simulation, and citations.</span>
+            </h2>
+            <p class="section-desc">
+              Typed end-to-end from Pydantic OpenAPI schemas to Next.js 16, backed by a dedicated
+              LiveKit agent worker and multi-source scholarly search.
+            </p>
+          </div>
+
+          <div class="arch-grid">
+            <div class="arch-card glass-card">
+              <div class="arch-step">01 · Frontend Workspace</div>
+              <h3>Next.js 16 + React Flow</h3>
+              <p>
+                Interactive concept graphs, parameter-sweep canvases, KaTeX equation rendering,
+                Circle-to-Ask lasso overlay, and WebRTC Live Lessons inside the Meadow Glass UI.
+              </p>
+            </div>
+            <div class="arch-card glass-card">
+              <div class="arch-step">02 · FastAPI Backend</div>
+              <h3>Ingest, Simulation &amp; Search</h3>
+              <p>
+                Auto-discovered modular routes for PDF/arXiv ingestion, Python simulation execution,
+                lesson persistence, and multi-source scholarly retrieval across Semantic Scholar,
+                OpenAlex, arXiv, and Europe PMC.
+              </p>
+            </div>
+            <div class="arch-card glass-card">
+              <div class="arch-step">03 · LiveKit Agent Worker</div>
+              <h3>Real-Time Avatar Pipeline</h3>
+              <p>
+                Low-latency voice &amp; video loop:
+                <span class="mono">ElevenLabs STT → Claude Haiku → ElevenLabs TTS → Synthesia</span>
+                synced with your lesson progress and spatial annotations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meadow Glass & Accessibility -->
+      <section id="design">
+        <div class="container">
+          <div class="a11y-grid">
+            <div class="glass-card" style="padding: 26px">
+              <span class="section-kicker" style="color: var(--accent)">Design System · Meadow Glass</span>
+              <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 10px">
+                Liquid glass over painted nature — accessible by default.
+              </h2>
+              <p style="margin: 0; color: var(--text-secondary)">
+                Every screen sits above a calm, procedurally painted landscape (meadow, hills, or
+                lake) with translucent glass sheets, bright rims, and zero distracting cursor
+                spotlights. Try switching between <strong>Light</strong>, <strong>Dark</strong>, and
+                <strong>High Contrast</strong> in the top bar right now.
+              </p>
+              <div class="pill-list" style="margin-top: 18px">
+                <span class="pill">WCAG ≥ 4.5:1 Contrast</span>
+                <span class="pill">prefers-reduced-motion</span>
+                <span class="pill">prefers-reduced-transparency</span>
+                <span class="pill">390px Mobile → Wide Desktop</span>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding: 26px">
+              <span class="section-kicker" style="color: var(--status-support)">CVD-Safe Semantic Palette</span>
+              <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary)">
+                Distinguishable across protanopia, deuteranopia, and tritanopia — always paired with
+                redundant line dash patterns and icons.
+              </p>
+              <div class="swatch-grid">
+                <div class="swatch">
+                  <span class="swatch-dot" style="background: var(--accent)"></span>
+                  <div>
+                    <strong>Moss</strong><br />
+                    <span style="color: var(--text-muted); font-size: 0.75rem">Live Lessons</span>
+                  </div>
+                </div>
+                <div class="swatch">
+                  <span class="swatch-dot" style="background: var(--status-support)"></span>
+                  <div>
+                    <strong>Spruce Teal</strong><br />
+                    <span style="color: var(--text-muted); font-size: 0.75rem">Simulator · Supports</span>
+                  </div>
+                </div>
+                <div class="swatch">
+                  <span class="swatch-dot" style="background: var(--status-contradict)"></span>
+                  <div>
+                    <strong>Clay</strong><br />
+                    <span style="color: var(--text-muted); font-size: 0.75rem">Contradicts (dash-dot)</span>
+                  </div>
+                </div>
+                <div class="swatch">
+                  <span class="swatch-dot" style="background: var(--status-gap)"></span>
+                  <div>
+                    <strong>Heather</strong><br />
+                    <span style="color: var(--text-muted); font-size: 0.75rem">Evidence Map · Gap</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Start -->
+      <section id="quickstart">
+        <div class="container">
+          <div class="code-card glass-card">
+            <span class="section-kicker">Run Athena Locally</span>
+            <h2 class="section-title" style="font-size: 1.85rem">Quick Start</h2>
+            <p style="margin: 8px 0 0; color: var(--text-secondary)">
+              Requires <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline">uv</a>
+              (auto-installs Python 3.12) and Node 20+.
+            </p>
+
+            <div class="code-block-wrap">
+              <button type="button" class="copy-btn" data-copy="quickstart-cmd">Copy</button>
+              <pre class="code-block" id="quickstart-cmd"><code>git clone https://github.com/AshuMaths1729/Imperial_AI_Hack.git
+cd Imperial_AI_Hack
+cp .env.example .env
+
+# Start FastAPI (:8000) and Next.js (:3000) together
+./start.sh
+
+# Optional: start the LiveKit + Synthesia tutor agent worker
+cd agent &amp;&amp; uv run agent.py dev</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-links">
+          <a href="https://github.com/AshuMaths1729/Imperial_AI_Hack" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/AshuMaths1729/Imperial_AI_Hack/blob/main/DESIGN.md" target="_blank" rel="noopener noreferrer">System &amp; UI Design</a>
+          <a href="https://github.com/AshuMaths1729/Imperial_AI_Hack/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
+        </div>
+        <p style="margin: 0">
+          Athena · Built for the Imperial AI Hackathon (November 2026)
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
