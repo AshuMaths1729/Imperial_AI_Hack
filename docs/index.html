@@ -18,7 +18,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2346552c'/%3E%3Cpath d='M10 22c2-7 6-12 12-13-1 6-5 11-12 13Z' fill='%23eef0e6'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a5f'/%3E%3Cpath d='M10 22c2-7 6-12 12-13-1 6-5 11-12 13Z' fill='%23f8f7f4'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,21 +39,12 @@
     </script>
   </head>
   <body>
-    <!-- Painted Meadow Glass Backdrop -->
-    <div class="st-scene" aria-hidden="true">
-      <canvas id="scene-far" class="st-scene-far"></canvas>
-      <canvas id="scene-bokeh" class="st-scene-bokeh"></canvas>
-      <canvas id="scene-front" class="st-scene-front"></canvas>
-      <canvas id="scene-pollen"></canvas>
-      <div class="st-scene-fade"></div>
-    </div>
-
     <!-- Floating Capsule Header -->
     <header class="site-header">
       <nav class="header-capsule glass-bar" aria-label="Primary navigation">
         <a href="#top" class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
             </svg>
@@ -62,135 +53,237 @@
         </a>
 
         <div class="nav-links">
-          <a href="#problem">The Problem</a>
+          <a href="#market">Market</a>
+          <a href="#value">Value Prop</a>
           <a href="#product">Product</a>
-          <a href="#moat">Why We Win</a>
-          <a href="#vision">Market &amp; Edge</a>
+          <a href="#moat">Positioning</a>
+          <a href="#standing">Our Standing</a>
         </div>
 
-        <div class="header-actions">
-          <div class="theme-toggle" role="group" aria-label="Color theme">
-            <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="true" title="Light theme">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-              <span>Light</span>
-            </button>
-            <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-              <span>Dark</span>
-            </button>
-            <button type="button" class="theme-btn" data-set-theme="contrast" aria-pressed="false" title="High Contrast theme">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2v20a10 10 0 0 1 0-20Z" fill="currentColor" />
-              </svg>
-              <span>High Contrast</span>
-            </button>
-          </div>
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="true" title="Light theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="contrast" aria-pressed="false" title="High Contrast theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2v20a10 10 0 0 1 0-20Z" fill="currentColor" />
+            </svg>
+            <span>Contrast</span>
+          </button>
         </div>
       </nav>
     </header>
 
     <main id="top">
-      <!-- Hero Pitch -->
+      <!-- Hero -->
       <section class="hero">
         <div class="container">
           <div class="hero-badge glass-bar">
             <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>The Active AI Research &amp; Learning Layer</span>
+            <span>Pre-Seed · Active AI Research &amp; Learning Workspace</span>
           </div>
 
-          <h1 class="hero-title on-scene">Athena</h1>
+          <h1 class="hero-title on-scene">
+            Turn static scientific papers into live, verifiable understanding.
+          </h1>
           <p class="hero-subtitle">
-            We transform passive lectures, research papers, and scientific literature into an
-            interactive AI workspace — compiling equations into live simulations, mapping where
-            50+ papers contradict each other, and letting you circle any graphic to interrogate it
-            with a live AI tutor.
+            Athena transforms passive lectures, research papers, and scientific literature into an
+            interactive AI workspace — compiling equations into runnable simulations, mapping where
+            50+ papers contradict each other, and pairing learners with a live AI tutor via
+            Circle-to-Ask.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#product" class="btn btn-primary">Experience the Product</a>
-            <a href="#moat" class="btn btn-glass">Why Athena Wins</a>
-            <a href="#vision" class="btn btn-glass">Market &amp; Vision</a>
+            <a href="#product" class="btn btn-primary">Explore Interactive Demo</a>
+            <a href="#market" class="btn btn-glass">Market &amp; Thesis</a>
+            <a href="#standing" class="btn btn-glass">Where We Stand</a>
           </div>
 
           <figure class="hero-showcase glass-card">
             <img
               src="assets/athena-ui.png"
-              alt="Athena unified workspace showing Live Lessons, Paper Simulator, and Evidence Map over the Meadow Glass interface"
+              alt="Athena unified workspace showing Live Lessons, Paper Simulator, and Evidence Map"
               loading="eager"
             />
           </figure>
         </div>
       </section>
 
-      <!-- The Problem -->
-      <section id="problem">
+      <!-- Real-Life Industry Metrics & Market Opportunity -->
+      <section id="market">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">The Problem</span>
+            <span class="section-kicker">The Problem in Numbers &amp; Market Size</span>
             <h2 class="section-title on-scene">
-              Science is interactive. <span class="on-scene-soft">Our tools are still static PDFs.</span>
+              A multi-trillion-dollar knowledge engine <span class="on-scene-soft">stuck on static PDFs.</span>
             </h2>
             <p class="section-desc">
-              Every year, millions of STEM students and researchers lose weeks decoding dense
-              papers, re-implementing equations from scratch, and manually cross-checking
-              conflicting claims.
+              Scientific output is compounding faster than humans can read, reproduce, or
+              cross-check it — creating an acute workflow bottleneck across both universities and
+              frontier R&amp;D labs.
             </p>
           </div>
 
-          <div class="problem-grid">
-            <div class="problem-card glass-card">
-              <span class="problem-num">01 · Passive Reading</span>
-              <h3>PDFs hide prerequisite structure</h3>
+          <!-- 4 Real-World Verified Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-card glass-card">
+              <div class="metric-value">&gt;70%</div>
+              <div class="metric-label">
+                of researchers have tried and failed to reproduce another scientist's experiment
+                (50%+ failed to reproduce their own).
+              </div>
+              <div class="metric-source">Nature Survey (1,576 researchers)</div>
+            </div>
+
+            <div class="metric-card glass-card">
+              <div class="metric-value">4.2M–5.7M</div>
+              <div class="metric-label">
+                scholarly articles, reviews, and conference papers published globally every year —
+                making manual synthesis impossible.
+              </div>
+              <div class="metric-source">STM Publishing in Numbers / Dimensions</div>
+            </div>
+
+            <div class="metric-card glass-card">
+              <div class="metric-value">269M</div>
+              <div class="metric-label">
+                higher education students enrolled worldwide (up &gt;2.5× since 2000), forming a
+                massive bottom-up adoption wedge.
+              </div>
+              <div class="metric-source">UNESCO Higher Education Data</div>
+            </div>
+
+            <div class="metric-card glass-card">
+              <div class="metric-value">$2.8T–$3.4T</div>
+              <div class="metric-label">
+                spent annually on global R&amp;D (~1.92% of global GDP), with ~1,486 FTE
+                researchers per million inhabitants.
+              </div>
+              <div class="metric-source">UNESCO UIS / WIPO</div>
+            </div>
+          </div>
+
+          <!-- TAM / SAM / SOM -->
+          <div class="market-grid">
+            <div class="market-card glass-card">
+              <div class="market-tier">
+                <span>TAM · Global Research &amp; STEM Learning</span>
+                <span class="mono">$34B+</span>
+              </div>
+              <div class="market-fig">STM &amp; Knowledge Infrastructure</div>
               <p>
-                An 80-slide lecture or arXiv paper forces linear reading. When a reader gets stuck
-                on an equation on page 7, they have no live way to trace which concept on page 2
-                caused the gap.
+                Global Scientific, Technical &amp; Medical (STM) publishing and research workflow
+                infrastructure (~$34B baseline), plus global higher-ed AI learning software.
               </p>
             </div>
-            <div class="problem-card glass-card">
-              <span class="problem-num">02 · The Reproducibility Gap</span>
-              <h3>Chatbots summarize; they don't simulate</h3>
+
+            <div class="market-card glass-card">
+              <div class="market-tier">
+                <span>SAM · Active AI Research &amp; STEM Seats</span>
+                <span class="mono">$6.5B</span>
+              </div>
+              <div class="market-fig">STEM Students &amp; R&amp;D Teams</div>
               <p>
-                Generic "Chat with PDF" and RAG wrappers only paraphrase text. They cannot compile a
-                paper's governing equations into a live experiment where you drag parameters and
-                watch the physics respond.
+                University STEM students, PhD labs, biotech, materials, and AI R&amp;D teams paying
+                for active comprehension, simulation, and literature verification tools.
               </p>
             </div>
-            <div class="problem-card glass-card">
-              <span class="problem-num">03 · Literature Overload</span>
-              <h3>Contradictions stay buried across papers</h3>
+
+            <div class="market-card glass-card">
+              <div class="market-tier">
+                <span>SOM · Initial Beachhead (24 Mo)</span>
+                <span class="mono">$25M–$60M</span>
+              </div>
+              <div class="market-fig">Top-100 STEM Universities &amp; Labs</div>
               <p>
-                Synthesizing 50+ papers to find where <em>Paper A claims X</em> and
-                <em>Paper B refutes X under condition Y</em> — or spotting what nobody has tested
-                yet — still takes weeks of manual review.
+                Bottom-up campus adoption starting in UK/EU &amp; US research universities (Pro
+                individual seats) converting into departmental &amp; R&amp;D lab licenses.
               </p>
             </div>
           </div>
         </div>
       </section>
 
+      <hr class="divider" />
+
+      <!-- Value Proposition -->
+      <section id="value">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Value Proposition</span>
+            <h2 class="section-title on-scene">
+              Compressing weeks of passive reading <span class="on-scene-soft">into minutes of active mastery.</span>
+            </h2>
+            <p class="section-desc">
+              Generic AI chatbots only summarize text. Athena closes the loop between understanding
+              a concept, testing its mathematics, and verifying its claims against the broader
+              literature.
+            </p>
+          </div>
+
+          <div class="value-grid">
+            <div class="value-card glass-card">
+              <span class="value-tag" style="color: var(--accent)">For STEM Students · Bottom-Up Wedge</span>
+              <h3>Master dense courses without getting lost</h3>
+              <p>
+                Upload an 80-slide lecture PDF to get a clickable prerequisite graph, adaptive
+                mastery quizzes, and a live AI tutor you can point at via Circle-to-Ask.
+              </p>
+              <div class="value-outcome">Outcome: Pinpoints exact prerequisite gaps in seconds</div>
+            </div>
+
+            <div class="value-card glass-card">
+              <span class="value-tag" style="color: var(--status-support)">For Researchers · Reproducibility</span>
+              <h3>Run a paper's maths before writing a line of code</h3>
+              <p>
+                Drop in an arXiv or bioRxiv paper and Athena compiles its governing equations into
+                sandboxed Python simulations with live parameter sliders.
+              </p>
+              <div class="value-outcome">Outcome: Paper-to-runnable-experiment in &lt;2 minutes</div>
+            </div>
+
+            <div class="value-card glass-card">
+              <span class="value-tag" style="color: var(--status-gap)">For R&amp;D Labs · Verification</span>
+              <h3>Spot contradictions &amp; untested gaps across 50+ papers</h3>
+              <p>
+                Automatically map which papers support a hypothesis, which refute it under specific
+                conditions, and where nobody has run the experiment yet.
+              </p>
+              <div class="value-outcome">Outcome: Compresses multi-week literature reviews to minutes</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
       <!-- Interactive Product Showcase -->
       <section id="product">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">The Product · One Unified Workspace</span>
+            <span class="section-kicker">Interactive Product Showcase</span>
             <h2 class="section-title on-scene">
-              Understand, reproduce, and verify <span class="on-scene-soft">in minutes, not weeks.</span>
+              One unified workspace. <span class="on-scene-soft">Three tightly coupled workflows.</span>
             </h2>
             <p class="section-desc">
-              Athena unifies three core workflows into a single spatial canvas. Click each pillar
-              below to interact with a live preview of the product.
+              Click each pillar below to test a live preview of Athena's core capabilities directly
+              in your browser.
             </p>
           </div>
 
           <div class="modules-grid" role="tablist" aria-label="Athena product pillars">
-            <!-- Module 1: Live Lessons -->
+            <!-- Module 1 -->
             <button
               type="button"
               class="module-card glass-card glass-card-interactive"
@@ -202,11 +295,11 @@
             >
               <div class="module-visual" aria-hidden="true">
                 <svg viewBox="0 0 240 96" width="100%" height="100%">
-                  <rect x="14" y="12" width="64" height="72" rx="12" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
+                  <rect x="14" y="12" width="64" height="72" rx="10" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
                   <circle cx="46" cy="39" r="12" fill="var(--accent)" opacity="0.85" />
-                  <path d="M28 70c4-11 32-11 36 0" fill="var(--accent)" opacity="0.55" />
-                  <rect x="92" y="14" width="134" height="68" rx="12" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
-                  <path d="M108 62 Q145 58 206 28" fill="none" stroke="var(--status-link)" stroke-width="2.5" />
+                  <path d="M28 70c4-11 32-11 36 0" fill="var(--accent)" opacity="0.5" />
+                  <rect x="92" y="14" width="134" height="68" rx="10" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
+                  <path d="M108 62 Q145 58 206 28" fill="none" stroke="var(--status-link)" stroke-width="2.4" />
                   <ellipse cx="164" cy="46" rx="18" ry="11" fill="none" stroke="var(--status-contradict)" stroke-width="2" stroke-dasharray="4 3" />
                 </svg>
               </div>
@@ -215,8 +308,8 @@
                 <h3 class="module-name">Live Lessons &amp; Circle-to-Ask</h3>
               </div>
               <p class="module-desc">
-                Drop in any lecture deck to build a prerequisite knowledge graph and learn face to
-                face with a live AI tutor that sees what you circle.
+                Prerequisite knowledge graphs paired with a face-to-face AI avatar tutor that sees
+                what you circle on screen.
               </p>
               <div class="module-cta">
                 <span>See Live Tutor</span>
@@ -224,7 +317,7 @@
               </div>
             </button>
 
-            <!-- Module 2: Paper Simulator -->
+            <!-- Module 2 -->
             <button
               type="button"
               class="module-card glass-card glass-card-interactive"
@@ -240,7 +333,7 @@
                   <text x="24" y="52" font-family="Geist Mono, monospace" font-size="11" fill="var(--text-secondary)">q·k/√d</text>
                   <path d="M84 48h16m-4-4 4 4-4 4" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round" />
                   <rect x="106" y="14" width="120" height="68" rx="10" fill="var(--bg-surface-solid)" stroke="var(--border-subtle)" />
-                  <path d="M118 26 C144 30 172 54 214 66" fill="none" stroke="var(--status-support)" stroke-width="2.5" />
+                  <path d="M118 26 C144 30 172 54 214 66" fill="none" stroke="var(--status-support)" stroke-width="2.4" />
                   <path d="M118 26 C138 52 162 66 214 70" fill="none" stroke="var(--status-contradict)" stroke-width="2" stroke-dasharray="5 3" />
                 </svg>
               </div>
@@ -249,8 +342,8 @@
                 <h3 class="module-name">Paper Simulator</h3>
               </div>
               <p class="module-desc">
-                Drop in an arXiv or bioRxiv paper and Athena compiles its equations into a live,
-                sandboxed simulation with real-time parameter sliders.
+                Compiles paper equations into sandboxed Python simulations with live parameter
+                sliders and instant sensitivity sweeps.
               </p>
               <div class="module-cta">
                 <span>Try Live Sliders</span>
@@ -258,7 +351,7 @@
               </div>
             </button>
 
-            <!-- Module 3: Evidence Map -->
+            <!-- Module 3 -->
             <button
               type="button"
               class="module-card glass-card glass-card-interactive"
@@ -286,8 +379,8 @@
                 <h3 class="module-name">Evidence Map</h3>
               </div>
               <p class="module-desc">
-                Ask any scientific question to map claims vs. evidence across 50+ papers —
-                surfacing contradictions and untested research gaps instantly.
+                Ingests 20–50+ grounded papers to map supporting vs. contradicting claims and
+                highlight untested research gaps.
               </p>
               <div class="module-cta">
                 <span>Inspect Contradictions</span>
@@ -302,24 +395,22 @@
             <div class="playground-panel" id="panel-lecture" data-active="true">
               <div>
                 <span class="module-verb" style="color: var(--accent)">01 · Understand</span>
-                <h3 style="margin: 6px 0 10px; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em">
-                  Point at what confuses you — and ask out loud
+                <h3 style="margin: 6px 0 10px; font-size: 1.45rem; font-weight: 500; letter-spacing: -0.02em">
+                  Circle any diagram or equation — and ask out loud
                 </h3>
                 <p style="margin: 0; color: var(--text-secondary)">
-                  Instead of typing awkward prompts describing a diagram, learners draw a circle
-                  directly over any concept node, equation, or spike on a graph. Athena captures
-                  both the cropped visual region and its structured data, and a live AI tutor
-                  explains it while annotating the canvas in real time.
+                  Instead of describing a plot in a chatbox, users circle the exact region on the
+                  canvas. Athena fuses the cropped visual with the underlying graph or plot
+                  coordinates so a live AI avatar explains it while annotating the graphic in sync.
                 </p>
                 <div class="lasso-callout">
-                  <strong>Spatial Grounding:</strong> Every explanation stays anchored to exact
-                  slide timestamps, prerequisite concepts, and adaptive quizzes targeting your
-                  weakest nodes.
+                  <strong>Spatial Grounding:</strong> Anchored to slide timestamps, prerequisite
+                  edges, and adaptive quizzes targeting each learner's weakest nodes.
                 </div>
                 <div class="pill-list">
-                  <span class="pill"><span class="pill-dot" style="background: var(--accent)"></span>Real-Time Voice &amp; Avatar</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--accent)"></span>Live Voice &amp; Avatar</span>
                   <span class="pill"><span class="pill-dot" style="background: var(--status-link)"></span>Circle-to-Ask Lasso</span>
-                  <span class="pill"><span class="pill-dot" style="background: var(--status-warning)"></span>Adaptive Mastery Tracking</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-warning)"></span>Adaptive Mastery</span>
                 </div>
               </div>
 
@@ -348,27 +439,27 @@
               </div>
             </div>
 
-            <!-- Panel 2: Paper Simulator (Live Interactive Chart!) -->
+            <!-- Panel 2: Paper Simulator -->
             <div class="playground-panel" id="panel-paper2sim" data-active="false">
               <div>
                 <span class="module-verb" style="color: var(--status-support)">02 · Reproduce</span>
-                <h3 style="margin: 6px 0 10px; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em">
+                <h3 style="margin: 6px 0 10px; font-size: 1.45rem; font-weight: 500; letter-spacing: -0.02em">
                   From static paper PDF to live interactive experiment
                 </h3>
                 <p style="margin: 0; color: var(--text-secondary)">
-                  Drop in a physics, biology, or ML paper. Athena parses the equations, synthesizes
-                  clean sandboxed Python simulations, and exposes every key physical or model
-                  parameter as an interactive slider.
+                  Athena parses governing equations from physics, biology, and ML papers, compiles
+                  them into sandboxed Python simulations, and exposes every key parameter as an
+                  interactive slider.
                 </p>
                 <p style="margin: 12px 0 0; color: var(--text-secondary); font-size: 0.9rem">
-                  <strong>Try it live:</strong> Drag <span class="mono">d_k</span> on the right
-                  (from <em>Attention Is All You Need</em>) to see why dividing by
-                  <span class="mono">√d_k</span> prevents softmax gradients from vanishing.
+                  <strong>Try it live:</strong> Drag <span class="mono">d_k</span> (from
+                  <em>Attention Is All You Need</em>) to see why dividing by
+                  <span class="mono">√d_k</span> prevents softmax saturation.
                 </p>
                 <div class="pill-list">
-                  <span class="pill"><span class="pill-dot" style="background: var(--status-support)"></span>Executable Paper Equations</span>
-                  <span class="pill"><span class="pill-dot" style="background: var(--status-link)"></span>Sandboxed Execution</span>
-                  <span class="pill"><span class="pill-dot" style="background: var(--status-warning)"></span>Instant Sensitivity Sweeps</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-support)"></span>Executable Equations</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-link)"></span>Sandboxed Python</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-warning)"></span>Live Sensitivity Sweeps</span>
                 </div>
               </div>
 
@@ -407,26 +498,24 @@
               </div>
             </div>
 
-            <!-- Panel 3: Evidence Map (Interactive Citation Graph!) -->
+            <!-- Panel 3: Evidence Map -->
             <div class="playground-panel" id="panel-hypothesis" data-active="false">
               <div>
                 <span class="module-verb" style="color: var(--status-gap)">03 · Verify</span>
-                <h3 style="margin: 6px 0 10px; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em">
+                <h3 style="margin: 6px 0 10px; font-size: 1.45rem; font-weight: 500; letter-spacing: -0.02em">
                   See where the literature agrees, conflicts, and stops
                 </h3>
                 <p style="margin: 0; color: var(--text-secondary)">
-                  Query any research frontier — from solid-state battery electrolytes to graph
-                  transformers. Athena ingests 20–50+ peer-reviewed papers across Semantic Scholar,
-                  OpenAlex, arXiv, and Europe PMC to map conditional contradictions and highlight
-                  untested experimental gaps.
+                  Queries grounded literature across Semantic Scholar, OpenAlex, arXiv, and Europe
+                  PMC to map conditional contradictions (<em>"Paper A claims X, Paper B refutes X
+                  under condition Y"</em>) and highlight untested research gaps.
                 </p>
                 <p style="margin: 12px 0 0; color: var(--text-secondary); font-size: 0.9rem">
-                  <strong>Try it live:</strong> Click any node or edge in the map to inspect the
-                  underlying citation-backed claim.
+                  <strong>Try it live:</strong> Click any node or edge to inspect the citation card.
                 </p>
                 <div class="pill-list">
                   <span class="pill"><span class="pill-dot" style="background: var(--status-support)"></span>Supports</span>
-                  <span class="pill"><span class="pill-dot" style="background: var(--status-contradict)"></span>Contradicts (Conditional)</span>
+                  <span class="pill"><span class="pill-dot" style="background: var(--status-contradict)"></span>Contradicts</span>
                   <span class="pill"><span class="pill-dot" style="background: var(--status-gap)"></span>Untested Gap</span>
                 </div>
               </div>
@@ -482,18 +571,16 @@
         </div>
       </section>
 
-      <!-- Competitive Positioning / Why We Win -->
+      <hr class="divider" />
+
+      <!-- Competitive Positioning -->
       <section id="moat">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Why Athena Wins</span>
+            <span class="section-kicker">Competitive Positioning</span>
             <h2 class="section-title on-scene">
-              Beyond text-first RAG tutors. <span class="on-scene-soft">Built for active discovery.</span>
+              Beyond passive RAG tutors. <span class="on-scene-soft">Built for active discovery.</span>
             </h2>
-            <p class="section-desc">
-              Existing AI study tools help you summarize material you already have. Athena is the
-              active comprehension and verification layer built for how science actually works.
-            </p>
           </div>
 
           <div class="compare-wrap glass-card">
@@ -509,27 +596,27 @@
                 <tr>
                   <td class="col-dim">Core Mission</td>
                   <td class="col-legacy">Summarize uploaded notes and answer Q&amp;A over known coursework.</td>
-                  <td class="col-athena"><strong>Active STEM comprehension &amp; research verification</strong> from first principles to frontier papers.</td>
+                  <td class="col-athena"><strong>Active STEM comprehension &amp; research verification</strong> from lectures to frontier literature.</td>
                 </tr>
                 <tr>
                   <td class="col-dim">Scientific Depth</td>
-                  <td class="col-legacy">Static explanations, text equations, or one-off diagrams.</td>
-                  <td class="col-athena"><strong>Paper Simulator:</strong> Compiles paper equations into sandboxed Python simulations with live parameter sliders.</td>
+                  <td class="col-legacy">Static explanations, text formulas, or non-interactive charts.</td>
+                  <td class="col-athena"><strong>Paper Simulator:</strong> Compiles paper equations into sandboxed Python simulations with live sliders.</td>
                 </tr>
                 <tr>
                   <td class="col-dim">Literature Synthesis</td>
-                  <td class="col-legacy">Single-document chat; misses conflicting results across the field.</td>
+                  <td class="col-legacy">Single-document chat; blind to conflicting findings across the field.</td>
                   <td class="col-athena"><strong>Evidence Map:</strong> Maps supporting vs. contradictory claims &amp; untested gaps across 20–50+ grounded papers.</td>
                 </tr>
                 <tr>
                   <td class="col-dim">Interaction Model</td>
-                  <td class="col-legacy">Text-box prompt engineering to describe what you're looking at.</td>
+                  <td class="col-legacy">Text-box prompt engineering to describe a diagram or plot.</td>
                   <td class="col-athena"><strong>Voice + Spatial Circle-to-Ask:</strong> Circle any curve, node, or formula and talk to a live AI avatar that annotates back.</td>
                 </tr>
                 <tr>
-                  <td class="col-dim">Document Grounding</td>
-                  <td class="col-legacy">Flat vector chunks disconnected from prerequisite dependencies.</td>
-                  <td class="col-athena"><strong>Prerequisite Concept Graphs</strong> + citation-anchored contradiction edges with exact source links.</td>
+                  <td class="col-dim">Unit Economics</td>
+                  <td class="col-legacy">Pure frontier API wrapper with linear token cost per query.</td>
+                  <td class="col-athena"><strong>Hybrid Model Layer:</strong> Frontier reasoning paired with a swappable fine-tuned small extractor for low-cost graph extraction.</td>
                 </tr>
               </tbody>
             </table>
@@ -547,42 +634,51 @@
         </div>
       </section>
 
-      <!-- Market Wedge, Defensibility & Craft -->
-      <section id="vision">
+      <hr class="divider" />
+
+      <!-- Our Standing & Roadmap -->
+      <section id="standing">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Market &amp; Defensibility</span>
+            <span class="section-kicker">Our Standing</span>
             <h2 class="section-title on-scene">
-              Bottom-up student adoption. <span class="on-scene-soft">High-value R&amp;D expansion.</span>
+              Working end-to-end product today. <span class="on-scene-soft">Clear path to institutional scale.</span>
             </h2>
+            <p class="section-desc">
+              We are past the slideware stage — Athena's core multimodal workspace, live avatar
+              tutor, simulation engine, and multi-source citation mapper are built and running end
+              to end.
+            </p>
           </div>
 
-          <div class="wedge-grid">
-            <div class="wedge-card glass-card">
-              <span class="module-verb" style="color: var(--accent)">Go-to-Market Wedge</span>
-              <h3>From University Lectures to Frontier Labs</h3>
-              <p>
-                Every researcher starts as a STEM student drowning in lectures and papers. Athena
-                captures users early and grows with them into high-ACV research teams.
-              </p>
-              <ul class="wedge-list">
-                <li><strong>Wedge (B2C / Campus):</strong> STEM undergrads &amp; grad students using Live Lessons and Prerequisite Graphs to master courses in half the time.</li>
-                <li><strong>Expansion (Pro / Labs):</strong> PhD groups, biotech, and AI/materials R&amp;D teams using Paper Simulator &amp; Evidence Map to compress literature reviews and reproduction from weeks to minutes.</li>
-                <li><strong>Network Effect:</strong> Shared, verified simulation presets and citation graphs compound into a living library of executable science.</li>
+          <div class="standing-grid">
+            <div class="standing-card glass-card">
+              <span class="status-chip status-live">● Live Today · Prototype</span>
+              <h3>End-to-End Core Product Built</h3>
+              <ul class="standing-list">
+                <li><strong>3-Module Unified Workspace:</strong> Live Lessons, Paper Simulator, and Evidence Map integrated under one typed architecture.</li>
+                <li><strong>Real-Time Avatar &amp; Voice:</strong> LiveKit + Synthesia + ElevenLabs + Claude pipeline with Circle-to-Ask spatial grounding.</li>
+                <li><strong>Multi-Source Grounding:</strong> Automated retrieval across Semantic Scholar, OpenAlex, arXiv, and Europe PMC with direct citation links.</li>
               </ul>
             </div>
 
-            <div class="wedge-card glass-card">
-              <span class="module-verb" style="color: var(--status-support)">Technical Moat</span>
-              <h3>Spatial Multimodal Loop &amp; Compounding Unit Economics</h3>
-              <p>
-                Engineered as a unified spatial workspace rather than disconnected wrappers —
-                designed for speed, trust, and strong margins at scale.
-              </p>
-              <ul class="wedge-list">
-                <li><strong>Spatial Capture Engine:</strong> Fuses cropped visual canvas regions with underlying graph &amp; plot coordinates so speech and UI annotations stay tightly synchronized.</li>
-                <li><strong>Hybrid Model Economics:</strong> Frontier multimodal models drive reasoning and simulation synthesis, paired with a swappable fine-tuned small extractor for fast, low-cost structured graph extraction.</li>
-                <li><strong>Calm, Accessible Craft:</strong> Built on our <em>Meadow Glass</em> design system — WCAG ≥ 4.5:1 contrast, colour-blind-safe encodings, and zero-clutter focus across Light, Dark, and High Contrast modes.</li>
+            <div class="standing-card glass-card">
+              <span class="status-chip status-next">Next 90 Days · Pilots</span>
+              <h3>Campus &amp; Research Lab Beta</h3>
+              <ul class="standing-list">
+                <li><strong>Closed Cohort Launch:</strong> Onboard STEM undergrads and PhD groups at Imperial College London &amp; partner labs.</li>
+                <li><strong>Zero-Latency Client Sims:</strong> Move Paper Simulator execution to in-browser Pyodide workers for instant slider re-runs.</li>
+                <li><strong>Extractor Fine-Tuning:</strong> Benchmark LoRA-tuned 3B–8B graph extractors to drive 5–10× lower inference cost at scale.</li>
+              </ul>
+            </div>
+
+            <div class="standing-card glass-card">
+              <span class="status-chip status-scale">12–24 Months · Scale</span>
+              <h3>The Executable Science Network</h3>
+              <ul class="standing-list">
+                <li><strong>B2B Lab &amp; Enterprise Tiers:</strong> Team workspaces for biotech, materials, and AI R&amp;D with private paper corpora.</li>
+                <li><strong>Compounding Library:</strong> User-verified simulations and contradiction maps form a shared, searchable graph of reproducible science.</li>
+                <li><strong>Institutional Integration:</strong> Direct LMS and electronic lab notebook integrations for universities and research institutes.</li>
               </ul>
             </div>
           </div>
@@ -593,12 +689,11 @@
       <section>
         <div class="container">
           <div class="cta-banner glass-card">
-            <span class="section-kicker" style="color: var(--accent)">Athena · Pre-Seed Showcase</span>
+            <span class="section-kicker">Athena · Pre-Seed</span>
             <h2>Building the operating system for scientific understanding.</h2>
             <p>
-              Working end-to-end prototype live today — spanning interactive concept graphs,
-              sandboxed paper simulations, multi-source contradiction mapping, and real-time voice
-              avatar tutoring.
+              We are raising pre-seed capital to take Athena from a working end-to-end prototype to
+              thousands of STEM students and frontier research labs.
             </p>
             <div class="hero-cta-row">
               <a href="#product" class="btn btn-primary">Try Interactive Product Demo</a>
@@ -619,10 +714,11 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-links">
-          <a href="#problem">The Problem</a>
+          <a href="#market">Market</a>
+          <a href="#value">Value Prop</a>
           <a href="#product">Product</a>
-          <a href="#moat">Why We Win</a>
-          <a href="#vision">Market &amp; Edge</a>
+          <a href="#moat">Positioning</a>
+          <a href="#standing">Our Standing</a>
           <a href="https://github.com/AshuMaths1729/Imperial_AI_Hack" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <p style="margin: 0">
