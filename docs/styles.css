@@ -931,9 +931,189 @@ section {
   flex-shrink: 0;
 }
 
-/* Quick Start */
+/* Quick Start / Investor CTA */
 .code-card {
   padding: 24px;
+}
+
+/* Problem & Wedge Cards */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.problem-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.problem-num {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--status-contradict);
+}
+
+.problem-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.problem-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* Comparison Table (Competitive Moat) */
+.compare-wrap {
+  padding: 8px;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 640px;
+}
+
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.compare-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.compare-table th.col-athena {
+  color: var(--accent);
+}
+
+.compare-table td.col-dim {
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 22%;
+}
+
+.compare-table td.col-legacy {
+  color: var(--text-muted);
+  width: 36%;
+}
+
+.compare-table td.col-athena {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+  width: 42%;
+}
+
+.compare-table tr:first-child td.col-athena {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.compare-table tr:last-child td.col-athena {
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* Pitch Soundbite Quote */
+.soundbite {
+  margin-top: 22px;
+  padding: 26px 30px;
+  border-left: 3px solid var(--accent);
+}
+
+.soundbite blockquote {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.24rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.soundbite-label {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Market & Moat Two-Column */
+.wedge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wedge-card {
+  padding: 26px;
+}
+
+.wedge-card h3 {
+  margin: 6px 0 10px;
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.wedge-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.wedge-list {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Closing Investor CTA Card */
+.cta-banner {
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.cta-banner h2 {
+  margin: 8px auto 12px;
+  max-width: 680px;
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.cta-banner p {
+  margin: 0 auto;
+  max-width: 600px;
+  color: var(--text-secondary);
+  font-size: 1rem;
 }
 
 .code-block-wrap {
@@ -997,6 +1177,8 @@ section {
   .modules-grid,
   .arch-grid,
   .a11y-grid,
+  .problem-grid,
+  .wedge-grid,
   .playground-panel[data-active="true"] {
     grid-template-columns: 1fr;
   }
