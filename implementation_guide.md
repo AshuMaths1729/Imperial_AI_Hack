@@ -48,7 +48,7 @@ University STEM students, researchers, and hackathon judges who need to go from 
 
 **Pitch Soundbite:**
 > *"DeepTutor proved agentic RAG works for studying known material. ScholarTwin is the active research & comprehension layer: we compile paper equations into live simulations, map where 50 papers contradict each other, and let you circle any part of a graphic while talking to an AI avatar to interrogate it."*
-
+> *"At Athena, we transform passive lectures, research papers, and scientific literature into an interactive AI learning and discovery workspace. By turning dense academic material into navigable concept graphs, runnable parameter-sweep simulations, and citation-backed contradiction maps—guided by a live AI avatar tutor with Circle-to-Ask, we empower students and researchers to understand, reproduce, and verify science faster."*
 ---
 
 ## 3. Architecture & Shared Contracts (implementation-agnostic)
